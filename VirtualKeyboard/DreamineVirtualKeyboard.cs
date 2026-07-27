@@ -607,7 +607,7 @@ public class DreamineVirtualKeyboard : UserControl, IDisposable
 			{
 				_hookRunning = false; 
 			}
-		});
+		}, CancellationToken.None);
 	}
 
 	/// <summary>
@@ -1021,8 +1021,8 @@ public class DreamineVirtualKeyboard : UserControl, IDisposable
 	/// </returns>
 	private TextBox? VkbTextBoxFromTree()
 	{
-		var window = Window.GetWindow(this) ?? this as DependencyObject;
-		return window == null ? null : FindByNameInVisualTree<TextBox>(window, "VkbTextBox");
+		DependencyObject root = Window.GetWindow(this) is { } window ? window : this;
+		return FindByNameInVisualTree<TextBox>(root, "VkbTextBox");
 	}
 
 	/// <summary>
@@ -1043,8 +1043,8 @@ public class DreamineVirtualKeyboard : UserControl, IDisposable
 	/// </returns>
 	private PasswordBox? VkbPasswordBoxFromTree()
 	{
-		var window = Window.GetWindow(this) ?? this as DependencyObject;
-		return window == null ? null : FindByNameInVisualTree<PasswordBox>(window, "VkbPasswordBox");
+		DependencyObject root = Window.GetWindow(this) is { } window ? window : this;
+		return FindByNameInVisualTree<PasswordBox>(root, "VkbPasswordBox");
 	}
 
 	/// <summary>

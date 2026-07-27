@@ -763,12 +763,20 @@ public partial class DreamineVirtualKeyboardUI : DreamineVirtualKeyboard
 	private bool IsValidNumericInput(string input)
 	{
 		if (Layout == VkLayout.Numeric)
-			return Regex.IsMatch(input, @"^-?[0-9]*$");
+			return Regex.IsMatch(
+				input,
+				@"^-?[0-9]*$",
+				RegexOptions.None,
+				TimeSpan.FromMilliseconds(250));
 		else
 		{
 			var sep = CultureInfo.InvariantCulture.NumberFormat.NumberDecimalSeparator;
 			string esc = Regex.Escape(sep);
-			return Regex.IsMatch(input, @"^-?[0-9]*(" + esc + @"[0-9]*)?$");
+			return Regex.IsMatch(
+				input,
+				@"^-?[0-9]*(" + esc + @"[0-9]*)?$",
+				RegexOptions.None,
+				TimeSpan.FromMilliseconds(250));
 		}
 	}
 
