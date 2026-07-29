@@ -8,6 +8,22 @@
 
 # Dreamine.UI.Wpf.Equipment
 
+[![CI](https://github.com/CodeMaru-Dreamine/Dreamine.UI.Wpf.Equipment/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeMaru-Dreamine/Dreamine.UI.Wpf.Equipment/actions/workflows/ci.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=CodeMaru-Dreamine_Dreamine.UI.Wpf.Equipment&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=CodeMaru-Dreamine_Dreamine.UI.Wpf.Equipment)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=CodeMaru-Dreamine_Dreamine.UI.Wpf.Equipment&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=CodeMaru-Dreamine_Dreamine.UI.Wpf.Equipment)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=CodeMaru-Dreamine_Dreamine.UI.Wpf.Equipment&metric=coverage)](https://sonarcloud.io/summary/new_code?id=CodeMaru-Dreamine_Dreamine.UI.Wpf.Equipment)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![.NET](https://img.shields.io/badge/.NET-8-512BD4)
+![WPF](https://img.shields.io/badge/WPF-0078D4)
+![Visual Studio](https://img.shields.io/badge/Visual%20Studio-2022%20%7C%202026-5C2D91)
+
+[![NuGet](https://img.shields.io/nuget/v/Dreamine.UI.Wpf.Equipment.svg)](https://www.nuget.org/packages/Dreamine.UI.Wpf.Equipment)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/Dreamine.UI.Wpf.Equipment.svg)](https://www.nuget.org/packages/Dreamine.UI.Wpf.Equipment)
+[![Docs](https://img.shields.io/badge/%F0%9F%93%96%20Docs-dreamine.kr-2EA3F2)](https://dreamine.kr)
+[![Guide](https://img.shields.io/badge/%F0%9F%93%98%20Guide-dreamine.kr-2EA3F2)](https://dreamine.kr)
+[![Playground](https://img.shields.io/badge/%F0%9F%8E%AE%20Playground-dreamine.kr-6F42C1)](https://dreamine.kr)
+[![Book](https://img.shields.io/badge/%F0%9F%93%96%20Book-Practical%20MVVM%20Architecture-black)](https://dreamine.kr)
+
 **Dreamine.UI.Wpf.Equipment**는 산업용·설비급 애플리케이션을 위한 WPF 컴포넌트를 제공합니다.
 
 `Dreamine.UI.Abstractions`에서 정의된 추상화를 구현하며 다음을 제공합니다.
@@ -16,7 +32,7 @@
 - 설정 가능한 깜빡임 팝업 창 시스템
 - Dreamine DI 컨테이너에 등록된 팝업 서비스
 
-[➡️ English Documentation](./README.md)
+[➡️ 영문 문서 보기](./README.md)
 
 ---
 
