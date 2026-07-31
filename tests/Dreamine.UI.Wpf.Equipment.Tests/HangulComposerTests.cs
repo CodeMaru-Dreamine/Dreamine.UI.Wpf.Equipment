@@ -10,6 +10,8 @@ public sealed class HangulComposerTests
     [InlineData("ㅏ", true)]
     [InlineData("A", false)]
     [InlineData("가", false)]
+    [InlineData("", false)]
+    [InlineData("ㄱㅏ", false)]
     public void IsComposableJamo_detects_single_supported_jamo(string text, bool expected)
     {
         Assert.Equal(expected, HangulComposer.IsComposableJamo(text));
@@ -62,6 +64,62 @@ public sealed class HangulComposerTests
 
         composer.Input("ㄱ");
         AssertEdit(composer.Input("abc"), 0, "abc");
+        AssertEdit(composer.Input("ㅏ"), 0, "ㅏ");
+    }
+
+    [Fact]
+    public void Input_combines_and_splits_compound_final()
+    {
+        var composer = new HangulComposer();
+
+        composer.Input("ㄱ");
+        composer.Input("ㅏ");
+        composer.Input("ㄹ");
+        AssertEdit(composer.Input("ㄱ"), 1, "갉");
+        AssertEdit(composer.Input("ㅏ"), 1, "갈가");
+    }
+
+    [Fact]
+    public void Input_starts_new_composition_when_jamo_cannot_be_combined()
+    {
+        var composer = new HangulComposer();
+
+        composer.Input("ㄱ");
+        composer.Input("ㅏ");
+        AssertEdit(composer.Input("ㄸ"), 0, "ㄸ");
+        AssertEdit(composer.Input("ㅏ"), 1, "따");
+        AssertEdit(composer.Input("ㅣ"), 0, "ㅣ");
+    }
+
+    [Fact]
+    public void Input_composes_with_existing_jamo_and_compound_final_syllable()
+    {
+        var composer = new HangulComposer();
+
+        AssertEdit(composer.Input("ㅏ", "ㄴ"), 1, "나");
+        AssertEdit(composer.Input("ㅏ", "갉"), 1, "갈가");
+    }
+
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("ab", "ab")]
+    public void Input_returns_invalid_text_and_resets_state(string input, string expected)
+    {
+        var composer = new HangulComposer();
+        composer.Input("ㄱ");
+
+        AssertEdit(composer.Input(input), 0, expected);
+        AssertEdit(composer.Input("ㅏ"), 0, "ㅏ");
+    }
+
+    [Fact]
+    public void Reset_discards_in_progress_composition()
+    {
+        var composer = new HangulComposer();
+        composer.Input("ㄱ");
+
+        composer.Reset();
+
         AssertEdit(composer.Input("ㅏ"), 0, "ㅏ");
     }
 
